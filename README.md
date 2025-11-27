@@ -258,3 +258,6 @@ With more time, I would add:
 - A small feedback loop to learn from “Was this suggestion helpful?” responses
 - Optional per-user weighting preferences persisted in a database
 - A simple dependency graph visualizer (e.g., using SVG or a JS graph library).
+
+
+<img width="1596" height="927" alt="image" src="https://github.com/user-attachments/assets/810b6e1d-e4c1-4ac5-809e-81b8e45a8cf3" />
