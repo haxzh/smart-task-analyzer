@@ -1,0 +1,250 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #0f172a;
+    color: #e5e7eb;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+header p {
+    margin: 0.25rem 0 0;
+    color: #9ca3af;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.card {
+    background: #020617;
+    border: 1px solid #1f2937;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.card h2 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+}
+
+.field {
+    margin-bottom: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+label {
+    font-size: 0.85rem;
+    color: #9ca3af;
+}
+
+input,
+select,
+textarea {
+    border-radius: 0.5rem;
+    border: 1px solid #374151;
+    padding: 0.4rem 0.55rem;
+    font-size: 0.9rem;
+    background: #020617;
+    color: #e5e7eb;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 1px #3b82f6;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    border-radius: 0.5rem;
+    border: none;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    background: #3b82f6;
+    color: white;
+    font-weight: 500;
+    transition: transform 0.05s ease, box-shadow 0.1s ease, background 0.1s ease;
+}
+
+button.secondary {
+    background: #111827;
+    border: 1px solid #374151;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 16px rgba(37, 99, 235, 0.35);
+}
+
+button.secondary:hover {
+    box-shadow: 0 8px 16px rgba(15, 23, 42, 0.6);
+    background: #020617;
+}
+
+.actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.task-list {
+    border-radius: 0.5rem;
+    border: 1px dashed #374151;
+    padding: 0.5rem;
+    max-height: 200px;
+    overflow: auto;
+    font-size: 0.85rem;
+}
+
+.task-list.empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+}
+
+.task-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.35rem 0.5rem;
+    margin-bottom: 0.35rem;
+    border-radius: 0.4rem;
+    background: #020617;
+    border: 1px solid #1f2937;
+}
+
+.task-pill span {
+    font-size: 0.8rem;
+}
+
+.task-pill small {
+    color: #9ca3af;
+    margin-left: 0.3rem;
+}
+
+.remove-btn {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.4rem;
+    background: transparent;
+    border: 1px solid #4b5563;
+    color: #9ca3af;
+    box-shadow: none;
+}
+
+.priority-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    margin-right: 0.3rem;
+}
+
+.priority-high {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.6);
+    color: #fecaca;
+}
+
+.priority-medium {
+    background: rgba(234, 179, 8, 0.12);
+    border: 1px solid rgba(234, 179, 8, 0.6);
+    color: #facc15;
+}
+
+.priority-low {
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.6);
+    color: #bbf7d0;
+}
+
+.result-item {
+    border-radius: 0.6rem;
+    border: 1px solid #1f2937;
+    padding: 0.6rem 0.7rem;
+    margin-bottom: 0.5rem;
+    background: rgba(15, 23, 42, 0.9);
+}
+
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.35rem;
+}
+
+.result-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.result-meta {
+    font-size: 0.75rem;
+    color: #9ca3af;
+}
+
+.result-explanation {
+    font-size: 0.78rem;
+    color: #9ca3af;
+    margin-top: 0.35rem;
+}
+
+.status {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    min-height: 1rem;
+}
+
+.status.error {
+    color: #fecaca;
+}
+
+.status.ok {
+    color: #bbf7d0;
+}
+
+footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    color: #6b7280;
+    font-size: 0.75rem;
+}
+
+@media (max-width: 640px) {
+    header h1 {
+        font-size: 1.4rem;
+    }
+}

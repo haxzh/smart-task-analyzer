@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Smart Task Analyzer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Smart Task Analyzer</h1>
+            <p>Analyze and prioritize your tasks intelligently.</p>
+        </header>
+
+        <main class="layout">
+            <section class="card">
+                <h2>Add Task</h2>
+                <form id="task-form">
+                    <div class="field">
+                        <label>Title</label>
+                        <input type="text" id="title" required />
+                    </div>
+                    <div class="field">
+                        <label>Due Date</label>
+                        <input type="date" id="due_date" />
+                    </div>
+                    <div class="field">
+                        <label>Estimated Hours</label>
+                        <input type="number" id="estimated_hours" min="0" step="0.5" />
+                    </div>
+                    <div class="field">
+                        <label>Importance (1–10)</label>
+                        <input type="number" id="importance" min="1" max="10" value="5" />
+                    </div>
+                    <div class="field">
+                        <label>Dependencies (IDs, comma separated)</label>
+                        <input type="text" id="dependencies" placeholder="e.g. t1,t2" />
+                    </div>
+                    <button type="submit">Add Task</button>
+                </form>
+
+                <h3>Bulk JSON Input</h3>
+                <textarea id="bulk-json" rows="6" placeholder='[{"title": "...", "due_date": "2025-11-30", "estimated_hours": 3, "importance": 8, "dependencies": []}]'></textarea>
+                <button id="load-json">Load JSON</button>
+            </section>
+
+            <section class="card">
+                <h2>Current Tasks</h2>
+                <div id="task-list" class="task-list empty">
+                    <p>No tasks added yet.</p>
+                </div>
+
+                <div class="field">
+                    <label>Sorting Strategy</label>
+                    <select id="strategy">
+                        <option value="smart_balance">Smart Balance (Recommended)</option>
+                        <option value="fastest_wins">Fastest Wins (Low Effort First)</option>
+                        <option value="high_impact">High Impact (Importance)</option>
+                        <option value="deadline_driven">Deadline Driven (Due Date)</option>
+                    </select>
+                </div>
+
+                <div class="actions">
+                    <button id="analyze-btn">Analyze Tasks</button>
+                    <button id="suggest-btn" class="secondary">Suggest Top 3</button>
+                </div>
+
+                <div id="status" class="status"></div>
+            </section>
+
+            <section class="card">
+                <h2>Results</h2>
+                <div id="results"></div>
+            </section>
+        </main>
+
+        <footer>
+            <small>Singularium Internship Assignment – Demo Implementation</small>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
